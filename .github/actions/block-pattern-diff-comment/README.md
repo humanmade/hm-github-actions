@@ -27,7 +27,7 @@ jobs:
   comment:
     runs-on: ubuntu-latest
     steps:
-      - uses: humanmade/hm-github-actions/.github/actions/block-pattern-diff-comment@0e3ae861f05331175cef90ed735fa086760a75c4 # pattern-diff-action
+      - uses: humanmade/hm-github-actions/.github/actions/block-pattern-diff-comment@b8e50a0fbc91a4b40a78e724595a6ce70308de5d # v0.5.1
         with:
           theme_directories: themes/my-theme
 ```

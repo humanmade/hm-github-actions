@@ -120,7 +120,7 @@ on:
 jobs:
   plugin-security-review:
     name: Plugin Security Review
-    uses: humanmade/hm-github-actions/.github/workflows/plugin-security-review.yml@7a43ab08912a043659fa4492711d2921d79e57ea # v0.5.0
+    uses: humanmade/hm-github-actions/.github/workflows/plugin-security-review.yml@b8e50a0fbc91a4b40a78e724595a6ce70308de5d # v0.5.1
     with:
       security_standard: .phpcs-security.xml.dist
 ```
@@ -152,7 +152,7 @@ on:
 jobs:
   tag-and-release:
     name: Tag and Release
-    uses: humanmade/hm-github-actions/.github/workflows/tag-and-release.yml@4a6221b14a1ebb175076a05c1bb5ecf063ae6725
+    uses: humanmade/hm-github-actions/.github/workflows/tag-and-release.yml@b8e50a0fbc91a4b40a78e724595a6ce70308de5d # v0.5.1
     with:
       version: ${{ inputs.version }}
       target_branch: ${{ inputs.target_branch }}
@@ -163,8 +163,5 @@ jobs:
 `target_branch` defaults to `main`; pass `release` (or whichever branch your build workflow produces) in repositories that tag a built branch. `body`, `generate_release_notes`, `draft`, `prerelease`, `commit_user_name` and `commit_user_email` are also available.
 
 The caller job must grant `permissions: contents: write` — a called workflow can only narrow the calling workflow's token, never widen it. No `secrets: inherit` is needed: the workflow falls back to the automatic `GITHUB_TOKEN`. Pass an optional `token` secret only if the new tag needs to trigger other workflows, which a `GITHUB_TOKEN`-pushed tag does not.
-
-> [!NOTE]
-> That SHA is the tip of the `tag-and-release-workflow` branch, which is enough to call the workflow before it is merged. Re-pin it to a release tag's SHA once this lands, the way the other workflows here are pinned. A squash merge would leave the branch commits unreachable and break the reference, so do not leave it pointing at a branch tip.
 
 See [.github/workflows/tag-and-release.yml](./.github/workflows/tag-and-release.yml) for full usage instructions.
