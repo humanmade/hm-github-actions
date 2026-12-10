@@ -51,7 +51,7 @@ jobs:
           tools: composer:v2
 
       - name: Plugin Security Review
-        uses: humanmade/hm-github-actions/.github/actions/plugin-security-review@70b862a2bc0669a2123d5bf3d909642c8dc07483
+        uses: humanmade/hm-github-actions/.github/actions/plugin-security-review@b8e50a0fbc91a4b40a78e724595a6ce70308de5d # v0.5.1
         with:
           security_standard: .phpcs-security.xml.dist
           docs_url: https://github.com/my-org/my-repo/blob/main/docs/code-quality.md#plugin-security-review
